@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيادات دار الحكمة | حجز مواعيد الأطفال وحديثي الولادة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="الرئيسية">
+        <span class="brand-icon brand-logo-wrap">
+          <img src="assets/images/clinic-logo.jpg" alt="شعار عيادات دار الحكمة" class="brand-logo" />
+        </span>
+        <div>
+          <span class="brand-title" id="clinic-name">عيادات دار الحكمة</span>
+          <span class="brand-sub">نأخذ بأيديهم إلى المستقبل — طب الأطفال وحديثي الولادة</span>
+        </div>
+      </a>
+
+      <nav class="header-actions">
+        <a href="#doctors-section" class="nav-link">الأطباء</a>
+        <a href="#branches-section" class="nav-link">الفروع</a>
+        <button type="button" class="btn btn-outline btn-sm" id="open-bookings-btn">
+          <span>حجوزاتي</span>
+          <span class="badge" id="bookings-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-pill">حجز سريع ومباشر بدون انتظار</span>
+          <h1>احجز موعدك في العيادة بكل سهولة</h1>
+          <p>
+            اختر الطبيب المناسب، اطّلع على مواعيده الأسبوعية وأماكن تواجده في الفروع،
+            واحجز موعدك أونلاين في خطوات بسيطة.
+          </p>
+          <div class="hero-cta">
+            <a href="#doctors-section" class="btn btn-primary">تصفح الأطباء والمواعيد</a>
+            <a href="#branches-section" class="btn btn-ghost">عرض الفروع</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="video-showcase" id="video-showcase">
+            <div class="video-frame">
+              <video
+                id="edu-video-player"
+                autoplay
+                muted
+                playsinline
+                controls
+                preload="auto"
+              ></video>
+              <div id="video-placeholder" class="video-placeholder" hidden>
+                <span>🎬</span>
+                <p>ضع ملفات الفيديو التعليمية داخل مجلد <code>assets/videos/</code> لتعمل تلقائياً عند فتح الموقع.</p>
+              </div>
+              <button type="button" class="sound-toggle-btn" id="sound-toggle-btn" title="تشغيل الصوت">
+                🔇 تشغيل الصوت
+              </button>
+            </div>
+            <div class="video-meta-bar">
+              <div>
+                <strong id="video-title">فيديو تعليمي</strong>
+                <p id="video-desc"></p>
+              </div>
+              <div id="video-playlist" class="video-playlist"></div>
+            </div>
+          </div>
+          <div class="hero-stats" aria-label="إحصائيات العيادة">
+            <div class="stat-card">
+              <strong id="stat-doctors">2</strong>
+              <span>أطباء متخصصون</span>
+            </div>
+            <div class="stat-card">
+              <strong id="stat-branches">2</strong>
+              <span>فروع للعيادة</span>
+            </div>
+            <div class="stat-card">
+              <strong>فوري</strong>
+              <span>تأكيد الحجز</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctors Directory -->
+    <section id="doctors-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>أطباء العيادة</h2>
+            <p>اضغط على اسم الطبيب لعرض مواعيده التفصيلية، الفروع المتواجد بها، وحجز موعد.</p>
+          </div>
+          <div class="filters" role="group" aria-label="تصفية حسب الفرع">
+            <button type="button" class="filter-chip active" data-branch="all">كل الفروع</button>
+            <div id="branch-filter-chips" class="filters-inline"></div>
+          </div>
+        </div>
+
+        <div id="doctors-grid" class="doctors-grid" aria-live="polite">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section id="branches-section" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>فروع العيادة</h2>
+            <p>تعرف على عناوين الفروع ومواعيد العمل والأطباء المتواجدين في كل فرع.</p>
+          </div>
+        </div>
+        <div id="branches-grid" class="branches-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy">© 2026 عيادات الأمير وسلطان — جميع الحقوق محفوظة</p>
+      <p class="footer-note">بيانات المواعيد والفروع قابلة للتحديث في أي وقت.</p>
+    </div>
+  </footer>
+
+  <!-- Doctor Schedule & Booking Modal -->
+  <div id="doctor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-doctor-name" hidden>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="modal-doctor-head">
+          <div id="modal-doctor-avatar" class="doctor-avatar lg"></div>
+          <div>
+            <h3 id="modal-doctor-name"></h3>
+            <p id="modal-doctor-title" class="muted"></p>
+          </div>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="doctor-modal" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p id="modal-doctor-bio" class="doctor-bio"></p>
+
+        <!-- Step 1: Select Branch -->
+        <div class="booking-block">
+          <h4>1. اختر الفرع</h4>
+          <div id="modal-branch-tabs" class="branch-tabs"></div>
+        </div>
+
+        <!-- Step 2: Weekly Schedule & Slot Selection -->
+        <div class="booking-block">
+          <div class="block-title-row">
+            <h4>2. المواعيد المتاحة في هذا الفرع</h4>
+            <span id="selected-branch-address" class="branch-address-pill"></span>
+          </div>
+          <div id="modal-schedule-list" class="schedule-list"></div>
+        </div>
+
+        <!-- Step 3: Patient Info Form -->
+        <form id="booking-form" class="booking-form" hidden>
+          <h4>3. بيانات المريض لتأكيد الحجز</h4>
+          <div class="selected-slot-summary" id="selected-slot-summary"></div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="patient-name">الاسم بالكامل <span class="req">*</span></label>
+              <input type="text" id="patient-name" name="patientName" required placeholder="مثال: أحمد محمود" />
+            </div>
+            <div class="form-field">
+              <label for="patient-phone">رقم الموبايل <span class="req">*</span></label>
+              <input type="tel" id="patient-phone" name="patientPhone" required placeholder="01xxxxxxxxx" pattern="^01[0-2,5]{1}[0-9]{8}$" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="patient-notes">ملاحظات إضافية (اختياري)</label>
+            <textarea id="patient-notes" name="patientNotes" rows="2" placeholder="سبب الزيارة أو أي استفسار..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">تأكيد الحجز الآن</button>
+            <button type="button" class="btn btn-ghost" id="cancel-slot-btn">تغيير الموعد</button>
+          </div>
+        </form>
+
+        <!-- Confirmation State -->
+        <div id="booking-success" class="booking-success" hidden>
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <h4>تم تأكيد حجزك بنجاح!</h4>
+          <p>احتفظ برقم الحجز التالي عند الحضور للعيادة:</p>
+          <div id="booking-ticket" class="booking-ticket"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="new-booking-btn">حجز موعد آخر</button>
+            <button type="button" class="btn btn-outline" data-close-modal="doctor-modal">إغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Bookings Modal -->
+  <div id="bookings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookings-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="bookings-modal-title">حجوزاتي المسجلة</h3>
+        <button type="button" class="icon-close" data-close-modal="bookings-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="my-bookings-list" class="my-bookings-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
